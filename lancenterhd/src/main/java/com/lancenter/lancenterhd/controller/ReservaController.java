@@ -51,6 +51,8 @@ public class ReservaController {
     /** Muestra el formulario de reserva para la maquina elegida. */
     @GetMapping("/cliente/reservar")
     public String mostrarFormulario(@RequestParam Long maquinaId,
+                                    @RequestParam(required = false) String fecha,
+                                    @RequestParam(required = false) String horaInicio,
                                     Model modelo,
                                     RedirectAttributes redireccion) {
         Optional<Maquina> maquina = maquinaRepository.findById(maquinaId);
@@ -59,6 +61,8 @@ public class ReservaController {
             return "redirect:/cliente/disponibilidad";
         }
         modelo.addAttribute("maquina", maquina.get());
+        modelo.addAttribute("fecha", fecha);
+        modelo.addAttribute("horaInicio", horaInicio);
         return "cliente/reservar";
     }
 
