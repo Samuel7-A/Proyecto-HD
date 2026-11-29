@@ -30,6 +30,10 @@ class NavbarVisibilidadTest {
                 .andReturn().getResponse().getContentAsString();
 
         assertTrue(html.contains("Registrarme"), "Debe verse el enlace de registro");
+        assertTrue(html.contains("Soy Cliente"), "La tarjeta de cliente debe verse a visitantes");
+        assertTrue(html.contains("Mi Cuenta"), "La tarjeta de cuenta debe verse a visitantes");
+        assertFalse(html.contains("Soy Operador"), "Un anonimo no debe ver la tarjeta del operador");
+        assertFalse(html.contains("Soy Administrador"), "Un anonimo no debe ver la tarjeta del administrador");
         assertFalse(html.contains("Consola Operador"), "Un anonimo no debe ver la consola del operador");
         assertFalse(html.contains("Panel Admin"), "Un anonimo no debe ver el panel de administracion");
         assertFalse(html.contains("Abrir Consola"), "Un anonimo no debe ver la tarjeta del operador");
@@ -42,6 +46,10 @@ class NavbarVisibilidadTest {
                 .andReturn().getResponse().getContentAsString();
 
         assertTrue(html.contains("Mis Reservas"), "El cliente debe ver 'Mis Reservas'");
+        assertTrue(html.contains("Soy Cliente"), "El cliente debe ver su tarjeta de acceso");
+        assertFalse(html.contains("Mi Cuenta"), "Un usuario autenticado no debe ver la tarjeta de cuenta");
+        assertFalse(html.contains("Soy Operador"), "El cliente no debe ver la tarjeta del operador");
+        assertFalse(html.contains("Soy Administrador"), "El cliente no debe ver la tarjeta del administrador");
         assertFalse(html.contains("Consola Operador"), "El cliente no debe ver la consola del operador");
         assertFalse(html.contains("Panel Admin"), "El cliente no debe ver el panel de administracion");
     }
@@ -53,6 +61,9 @@ class NavbarVisibilidadTest {
                 .andReturn().getResponse().getContentAsString();
 
         assertTrue(html.contains("Consola Operador"), "El operador debe ver su consola");
+        assertTrue(html.contains("Soy Operador"), "El operador debe ver su tarjeta de acceso");
+        assertFalse(html.contains("Soy Cliente"), "El operador no debe ver la tarjeta del cliente");
+        assertFalse(html.contains("Soy Administrador"), "El operador no debe ver la tarjeta del administrador");
         assertFalse(html.contains("Panel Admin"), "El operador no debe ver el panel de administracion");
         assertFalse(html.contains("Mis Reservas"), "El operador no debe ver 'Mis Reservas'");
     }
@@ -64,6 +75,9 @@ class NavbarVisibilidadTest {
                 .andReturn().getResponse().getContentAsString();
 
         assertTrue(html.contains("Panel Admin"), "El administrador debe ver el panel");
+        assertTrue(html.contains("Soy Administrador"), "El administrador debe ver su tarjeta de acceso");
+        assertFalse(html.contains("Soy Cliente"), "El administrador no debe ver la tarjeta del cliente");
+        assertFalse(html.contains("Soy Operador"), "El administrador no debe ver la tarjeta del operador");
         assertFalse(html.contains("Consola Operador"), "El admin no debe ver la consola del operador");
         assertFalse(html.contains("Mis Reservas"), "El admin no debe ver 'Mis Reservas'");
     }

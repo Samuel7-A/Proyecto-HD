@@ -192,7 +192,8 @@
                                         </span>
                                     </td>
                                     <td class="text-end">
-                                        <div class="d-inline-flex gap-1 justify-content-end">
+                                        <div th:if="${reserva.estado.name() == 'PENDIENTE_PAGO'}"
+                                             class="d-inline-flex gap-1 justify-content-end">
                                             <!-- Formulario Validar Pago -->
                                             <form th:action="@{/operador/consola/validar-pago}" method="post" class="d-inline">
                                                 <input type="hidden" name="reservaId" th:value="${reserva.id}">
@@ -209,6 +210,10 @@
                                                 </button>
                                             </form>
                                         </div>
+                                        <span th:if="${reserva.estado.name() != 'PENDIENTE_PAGO'}"
+                                              class="text-white-50 small">
+                                            Sin acciones
+                                        </span>
                                     </td>
                                 </tr>
 
