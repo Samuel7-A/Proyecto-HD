@@ -175,7 +175,7 @@
                                 <div class="input-group lr-input-group">
                                     <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
                                     <input type="date" id="fecha" name="fecha" class="form-control"
-                                           th:value="${param.fecha}" required>
+                                           th:value="${fecha != null ? fecha : param.fecha}" required>
                                     <div class="invalid-feedback">Selecciona una fecha válida (hoy o posterior).</div>
                                 </div>
                             </div>
@@ -188,7 +188,7 @@
                                 <div class="input-group lr-input-group">
                                     <span class="input-group-text"><i class="bi bi-clock"></i></span>
                                     <input type="time" id="horaInicio" name="horaInicio" class="form-control"
-                                           th:value="${param.horaInicio}" required>
+                                           th:value="${horaInicio != null ? horaInicio : param.horaInicio}" required>
                                     <div class="invalid-feedback">Selecciona la hora de inicio.</div>
                                 </div>
                             </div>
