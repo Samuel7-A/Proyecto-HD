@@ -232,7 +232,7 @@ La rama `docs/informe-apf2` se conservó porque el Pull Request #23 todavía se 
 
 Posteriormente, se creó `docs/informe-apf3` para elaborar la documentación del tercer avance, aumentando temporalmente el número de ramas a cuatro.
 
-Se confirmó la activación de la eliminación automática de ramas fusionadas y las reglas de protección de `main` y `develop`, que requieren una revisión aprobatoria y la ejecución exitosa del check `build`.
+Se confirmó la eliminación automática de ramas fusionadas y el check `build` como requisito obligatorio para integrar cambios en `develop`. Al momento de la verificación, `main` no tenía protección configurada y `develop` no exigía una revisión aprobatoria obligatoria.
 
 **Actualización posterior a la poda (18/11/2026):**
 
