@@ -24,7 +24,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
  * </ul>
  */
 @Configuration
-@Profile("dev")
+@Profile("dev & !prod")
 public class DatosDesarrollo {
 
     @Bean
