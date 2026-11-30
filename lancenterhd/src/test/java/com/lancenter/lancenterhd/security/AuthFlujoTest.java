@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -53,7 +54,7 @@ class AuthFlujoTest {
 
     @Test
     void unClienteRegistradoPuedeIniciarSesionYVerSuNavbar() throws Exception {
-        MvcResult login = mockMvc.perform(post("/auth/login")
+        MvcResult login = mockMvc.perform(post("/auth/login").with(csrf())
                         .param("credencial", "cliente@test.pe")
                         .param("clave", "clave123"))
                 .andExpect(status().is3xxRedirection())
@@ -75,7 +76,7 @@ class AuthFlujoTest {
 
     @Test
     void unClientePuedeCerrarSesion() throws Exception {
-        MvcResult login = mockMvc.perform(post("/auth/login")
+        MvcResult login = mockMvc.perform(post("/auth/login").with(csrf())
                         .param("credencial", "cliente@test.pe")
                         .param("clave", "clave123"))
                 .andExpect(status().is3xxRedirection())
@@ -83,14 +84,14 @@ class AuthFlujoTest {
 
         MockHttpSession sesion = (MockHttpSession) login.getRequest().getSession();
 
-        mockMvc.perform(post("/auth/logout").session(sesion))
+        mockMvc.perform(post("/auth/logout").with(csrf()).session(sesion))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/auth/login?logout"));
     }
 
     @Test
     void unaClaveIncorrectaNoPermiteEntrar() throws Exception {
-        mockMvc.perform(post("/auth/login")
+        mockMvc.perform(post("/auth/login").with(csrf())
                         .param("credencial", "cliente@test.pe")
                         .param("clave", "clave-incorrecta"))
                 .andExpect(status().is3xxRedirection())
@@ -99,7 +100,7 @@ class AuthFlujoTest {
 
     @Test
     void elRegistroCreaUnaCuentaConClaveCifradaYRolCliente() throws Exception {
-        mockMvc.perform(post("/auth/registro")
+        mockMvc.perform(post("/auth/registro").with(csrf())
                         .param("nombre", "Nuevo Cliente")
                         .param("email", "nuevo@test.pe")
                         .param("celular", "977766655")
@@ -111,5 +112,29 @@ class AuthFlujoTest {
         assertNotEquals("claveSegura", creado.getPasswordHash(), "La clave no debe guardarse en texto plano");
         assertTrue(creado.getPasswordHash().startsWith("$2"), "La clave debe estar cifrada con BCrypt");
         assertEquals(Rol.CLIENTE, creado.getRol());
+    }
+
+    @Test
+    void loginSinTokenCsrfEsRechazado() throws Exception {
+        mockMvc.perform(post("/auth/login")
+                        .param("credencial", "cliente@test.pe")
+                        .param("clave", "clave123"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void registroSinTokenCsrfEsRechazado() throws Exception {
+        mockMvc.perform(post("/auth/registro"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void formularioLoginIncluyeTokenCsrf() throws Exception {
+        String html = mockMvc.perform(get("/auth/login"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertTrue(html.contains("name=\"_csrf\""),
+                "El formulario debe incluir el token CSRF");
     }
 }

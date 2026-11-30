@@ -53,10 +53,7 @@ public class SeguridadConfig {
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID")
                 .permitAll())
-            // CSRF se desactiva en esta etapa para no romper los formularios
-            // existentes; queda como pendiente agregar los tokens en una
-            // iteracion posterior.
-            .csrf(csrf -> csrf.disable());
+            .csrf(org.springframework.security.config.Customizer.withDefaults());
 
         return http.build();
     }
