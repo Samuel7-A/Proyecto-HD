@@ -40,8 +40,8 @@ Desarrollar y desplegar una plataforma web que permita la reserva de máquinas e
 
 | Rol | Descripción |
 |---|---|
-| **Cliente** | Consulta disponibilidad, reserva, cancela y ve sus reservas |
-| **Operador** | Valida pagos en el local, libera máquinas y marca no-shows |
+| **Cliente** | Consulta disponibilidad, reserva y ve sus reservas; cancelacion planificada |
+| **Operador** | Valida pagos simulados y marca no-shows; finalizacion planificada |
 | **Administrador** | Consulta el panel de ocupación: máquinas por estado, reservas por estado e ingresos cobrados. La gestión de máquinas y tarifas está planificada |
 
 ---
@@ -78,9 +78,9 @@ PENDIENTE_PAGO ──(operador valida pago)──▶ PAGADO ──(operador libe
 - Registro y autenticación por roles (CLIENTE, OPERADOR, ADMIN)
 - Consulta de disponibilidad por fecha y horario (bloques de 1 hora)
 - Reserva web con ciclo de estado (PENDIENTE_PAGO, PAGADO, VENCIDA)
-- Validación de pago simulado y liberación por el operador
+- Validación de pago simulado y marcado de inasistencia por el operador
 - Panel de ocupación categorizado (ocupación, demanda, ingresos, operativa), de solo lectura
-- Reserva presencial en mostrador por el operador (CU-12)
+- Registro de cliente presencial por el operador (reserva presencial completa pendiente)
 
 ### Planificadas
 - CRUD de máquinas y tarifas desde el panel de administración
@@ -99,8 +99,8 @@ PENDIENTE_PAGO ──(operador valida pago)──▶ PAGADO ──(operador libe
 | Frontend | Thymeleaf (server-side, una sola app) |
 | Base de datos | MySQL 8 |
 | Contenedores | Docker + Docker Compose (configurado) |
-| CI/CD | GitHub Actions (activo) |
-| Despliegue | Render / Railway (pendiente) |
+| CI/CD | GitHub Actions (CI activo; CD pendiente de verificar) |
+| Despliegue | Railway (demo publica manual verificada; CD pendiente) |
 
 ---
 
@@ -133,10 +133,10 @@ Proyecto-HD/
 
 ```bash
 cd lancenterhd
-./mvnw spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-En Windows, usar `.\mvnw.cmd spring-boot:run`.
+En Windows, usar `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"`.
 
 - Aplicación: http://localhost:8080
 
@@ -207,3 +207,8 @@ En Windows, usar `.\mvnw.cmd test`.
 - [x] APF3 — refactorización, documentación y poda de ramas
 - [ ] CD automatizado (despliegue continuo)
 - [ ] CRUD de máquinas y tarifas
+
+
+## Despliegue final y alcance verificado
+
+Demo: https://lanreserve-production.up.railway.app. Consultar [la guia de despliegue y validacion](docs/despliegue-produccion.md). Las reglas de negocio y objetivos describen el alcance propuesto; no todas estan implementadas. La demo no debe utilizar datos reales.
