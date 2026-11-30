@@ -18,10 +18,10 @@ Se realizó una revisión del historial de integración y de los commits asociad
 
 El inventario inicial registró un total de 28 ramas remotas. De estas, 25 fueron identificadas para su eliminación y 3 para su conservación.
 
-**Ramas conservadas:**
+**Ramas conservadas durante la poda (17/11/2026):**
 - `main`: rama principal del repositorio.
 - `develop`: rama de integración del desarrollo.
-- `docs/informe-apf2`: conservada por mantener abierto el Pull Request #23.
+- `docs/informe-apf2`: conservada porque el Pull Request #23 seguía abierto en ese momento. Posteriormente, el PR fue fusionado el 18/11/2026 y GitHub eliminó automáticamente su rama.
 
 **Ramas identificadas para eliminación:**
 - 23 ramas cuyos últimos commits estaban contenidos en `develop`.
@@ -43,7 +43,7 @@ El inventario inicial registró un total de 28 ramas remotas. De estas, 25 fuero
 | fix/disponibilidad-render | #15 | 2026-10-18 | Eliminada |
 | feature/consola-controller | #16 | 2026-10-18 | Eliminada |
 | feature/maquina | #17 | 2026-10-18 | Eliminada |
-| feature/disponibilidad-controller | #18 | 2026-10-18 | Eliminada |hotfix/docs-readme
+| feature/disponibilidad-controller | #18 | 2026-10-18 | Eliminada |
 | feature/reserva-repository | #19 | 2026-10-19 | Eliminada |
 | docs/readme-develop | #20 | 2026-10-19 | Eliminada |
 | feature/reserva-controller | #25 | 2026-10-19 | Eliminada |
@@ -79,7 +79,7 @@ La verificación permitió establecer que las referencias seleccionadas podían 
 Una rama solo se eliminaba si cumplía estas condiciones:
 - No tenía un Pull Request abierto.
 - Su último commit ya estaba contenido en `develop` (o en `main`, en el caso del hotfix), es decir, no tenía commits sin integrar.
-- No era una rama de integración (`main`, `develop`) ni tenía un PR pendiente de revisión (`docs/informe-apf2`, PR #23).
+- No era una rama de integración (`main`, `develop`) ni tenía un Pull Request pendiente de revisión al momento de la poda, como `docs/informe-apf2` (PR #23). Este último fue fusionado posteriormente, el 18/11/2026.
 
 Primero se integraron los trabajos pendientes a `develop`, y después se verificó cada rama antes de eliminarla. 
 
@@ -175,13 +175,26 @@ La operación dejó el siguiente resultado:
 | Ramas conservadas | 3 |
 | Reducción | 89,29 % |
 
-Al finalizar quedaron `main`, `develop` y `docs/informe-apf2`.
+Al finalizar la poda del 17/11/2026 quedaron tres ramas:
+`main`, `develop` y `docs/informe-apf2`.
 
-Se confirmó que los commits de las ramas eliminadas estaban contenidos en las ramas principales. Además, se conservó abierto el PR #23, evitando eliminar su rama de trabajo.
+Durante la poda, el PR #23 permanecía abierto, por lo que se
+conservó temporalmente su rama de trabajo. Se confirmó que los
+commits de las ramas eliminadas ya estaban integrados en las
+ramas principales.
 
-Posteriormente se creó `docs/informe-apf3` para elaborar este informe, por lo que el repositorio pasó a mostrar cuatro ramas.
+Posteriormente, se creó `docs/informe-apf3` para elaborar
+este informe, aumentando temporalmente el número de ramas
+a cuatro.
 
-**Limitación de evidencia:** No se dispone de una captura de la interfaz de GitHub anterior a la poda. El inventario inicial y el procedimiento se sustentan en el registro proporcionado por el responsable, los comandos comunicados y el historial del repositorio.
+El 18/11/2026, el PR #23 fue fusionado y su rama
+`docs/informe-apf2` fue eliminada automáticamente.
+
+**Limitación de evidencia:** No se dispone de una captura de
+la interfaz de GitHub anterior a la poda. El inventario inicial
+y el procedimiento se sustentan en el registro proporcionado
+por el responsable, los comandos comunicados y el historial
+del repositorio.
 ## 5. Resultado de la poda
 
 La poda del repositorio LanReserve, realizada el 17 de noviembre de 2026, permitió reducir las ramas remotas de **28 a 3**, equivalente a una disminución del **89,29 %**.
@@ -209,17 +222,26 @@ Según la verificación comunicada por el responsable, no se identificaron commi
 
 ### 5.3. Estado final del repositorio
 
-Al finalizar la operación quedaron las ramas:
+Al finalizar la poda realizada el 17 de noviembre de 2026, quedaron tres ramas remotas:
 
 - `main`
 - `develop`
 - `docs/informe-apf2`
 
-Posteriormente, se creó `docs/informe-apf3` para elaborar la documentación de este avance, aumentando temporalmente el número de ramas a cuatro.
+La rama `docs/informe-apf2` se conservó porque el Pull Request #23 todavía se encontraba pendiente de revisión.
 
-Se confirmó además la activación de la eliminación automática de ramas fusionadas y las reglas de protección de `main` y `develop`, que requieren una revisión y la aprobación del check `build` para integrar cambios.
+Posteriormente, se creó `docs/informe-apf3` para elaborar la documentación del tercer avance, aumentando temporalmente el número de ramas a cuatro.
 
-**Resultado:** La poda redujo las ramas innecesarias y permitió mantener un repositorio organizado, conservando las ramas principales y el trabajo pendiente de revisión.
+Se confirmó la activación de la eliminación automática de ramas fusionadas y las reglas de protección de `main` y `develop`, que requieren una revisión aprobatoria y la ejecución exitosa del check `build`.
+
+**Actualización posterior a la poda (18/11/2026):**
+
+El 18 de noviembre de 2026, a las 05:45, el PR #23 fue fusionado y su rama `docs/informe-apf2` fue eliminada automáticamente, según el registro comunicado por el equipo.
+
+Por lo tanto, las tres ramas conservadas representan el estado inmediatamente posterior a la poda del 17 de noviembre, no el estado actual del repositorio.
+
+**Resultado:** La poda permitió eliminar 25 ramas innecesarias sin perder el historial integrado ni afectar los Pull Requests pendientes. La posterior integración del PR #23 permitió continuar con la limpieza del repositorio.
+
 ## 6. Optimización y refactorización
 ### 6.1. Refactorización de estilos CSS — PR #32
 
@@ -352,7 +374,14 @@ Esta modificación permite separar las responsabilidades del controlador y del s
 - Verificación CI aprobada.
 - Revisión y aprobación por Kenny (Kaiilo1020).
 
+**Actualización de pruebas (29/11/2026):**
+
+Posteriormente, el PR #44 incorporó dos pruebas adicionales en `ReservaControllerTest`, aumentando el total del proyecto de 41 a 43 pruebas.
+
+La ejecución de integración continua confirmó 43 pruebas exitosas, sin fallos ni errores. Esta actualización corresponde al PR #44 y no a la refactorización original del PR #38.
+
 **Resultado:** El PR #38 fue integrado correctamente a `develop`, mejorando la organización del backend sin modificar los componentes de autenticación ni seguridad. Posteriormente, se eliminó la rama `refactor/servicios-backend`.
+
 ### 6.5. Refactorización del navbar según roles — PR #39
 
 **Responsable:** Christian Villacorta  
@@ -392,11 +421,13 @@ Se complementó la implementación del navbar compartido realizada en el PR #34,
 ## 7. Evidencias
 ### 7.1. Estado de las ramas después de la poda
 
-Después de ejecutar la poda, el repositorio quedó con tres ramas remotas: `main`, `develop` y `docs/informe-apf2`.
+El 17/11/2026, al finalizar la poda, el repositorio quedó con tres ramas remotas: `main`, `develop` y `docs/informe-apf2`.
 
-Posteriormente, se creó la rama `docs/informe-apf3` para desarrollar la documentación del tercer avance.
+Posteriormente, se creó `docs/informe-apf3`, aumentando temporalmente el número de ramas a cuatro.
 
-La captura muestra las cuatro ramas presentes en el repositorio al momento de registrar la evidencia, sin que esto modifique el resultado original de la poda.
+El 18/11/2026, el PR #23 fue fusionado y se eliminó su rama `docs/informe-apf2`.
+
+La captura adjunta corresponde a un estado histórico del repositorio, anterior a la eliminación de esa rama. Por ello, no representa necesariamente las ramas existentes en la actualidad.
 
 ![Estado actual de las ramas](imagenes/apf3-ramas-actuales.png)
 ### 7.2. Verificación de conservación de commits
