@@ -374,8 +374,8 @@ Entre las contribuciones documentadas se encuentran:
 | #39 | Navbar adaptado según roles |
 | #42 | Informe APF3 y correcciones de revisión |
 | #44 | Mejoras del módulo cliente y pruebas adicionales |
-| #50 | Protección CSRF e incorporación de 3 pruebas automatizadas |
-| #51 | Configuración de producción e incorporación de 2 pruebas automatizadas |
+| #50 | Implementación de protección CSRF y actualización de pruebas de autenticación |
+| #51 | Configuración de producción e incorporación de pruebas de DatosProduccionTest |
 
 El PR #42 constituye un ejemplo del proceso de revisión: el informe recibió observaciones sobre el estado histórico del PR #23 y el número de pruebas automatizadas. Estas observaciones se atendieron mediante el commit `156766a`.
 
@@ -431,11 +431,12 @@ Entre las pruebas documentadas se encuentran:
 | PR #38 | 41 pruebas, 0 fallos |
 | PR #39 | 33 pruebas aprobadas en su ejecución |
 | PR #44 | 43 pruebas, 0 fallos |
-| PR #50 y #51 | 48 pruebas, 0 fallos (total integrado en develop) |
+| CI de develop tras PR #50 y #51 | 51 pruebas, 0 fallos, 0 errores y 0 omitidas |
 
 Las cifras corresponden a diferentes ejecuciones del proyecto y no deben sumarse.
 
-Posteriormente, con la integración del PR #50, correspondiente a la protección CSRF, se incorporaron 3 pruebas automatizadas adicionales. El PR #51, relacionado con la configuración de producción, añadió otras 2 pruebas. De esta manera, el proyecto pasó de 43 a **48 pruebas automatizadas** integradas en `develop`.
+Tras la integración de los PR #50 y #51, el proyecto alcanzó 51 pruebas automatizadas, con 0 fallos, 0 errores y 0 pruebas omitidas, según la ejecución de GitHub Actions 46582751580.
+
 
 ### 7.2. Integración continua con GitHub Actions
 
@@ -473,20 +474,24 @@ No obstante, se identificó un defecto funcional relacionado con las reservas su
 
 ### 7.4. Pruebas funcionales y aseguramiento de calidad
 
-Además de las pruebas automatizadas, el equipo debe verificar los flujos principales del sistema.
+Se documentaron ocho casos de prueba funcionales en el despliegue de LanReserve en Railway, con los siguientes resultados:
 
-| Caso | Comportamiento esperado | Resultado observado | Estado |
-|---|---|---|---|
-| QA-01 | Acceso con credenciales válidas | Login exitoso como CLIENTE, OPERADOR y ADMIN | Aprobado |
-| QA-02 | Rechazar credenciales incorrectas | Mensaje de credenciales incorrectas | Aprobado |
-| QA-03 | Registrar reserva disponible | Reserva creada y visible en Mis Reservas | Aprobado |
-| QA-04 | Bloquear reservas superpuestas | Dos reservas PENDIENTE_PAGO para M-01 con horarios cruzados | Fallido — severidad alta, issue #21 |
-| QA-05 | Validar pago | No ejecutado | Pendiente |
-| QA-06 | Cancelar reserva | No ejecutado | Pendiente |
-| QA-07 | Finalizar reserva | No ejecutado | Pendiente |
-| QA-08 | Bloquear acceso CLIENTE a ADMIN | HTTP 403 Forbidden | Aprobado |
+| Caso | Prueba | Resultado |
+|---|---|---|
+| QA-01 | Inicio de sesión con CLIENTE, OPERADOR y ADMIN | Aprobado |
+| QA-02 | Rechazo de credenciales incorrectas | Aprobado |
+| QA-03 | Registro de reserva disponible | Aprobado |
+| QA-04 | Prevención de reservas superpuestas | Fallido — severidad alta (#21) |
+| QA-05 | Validación de pago por OPERADOR | Aprobado |
+| QA-06 | Cancelación de reserva | No implementado — issue #21 |
+| QA-07 | Finalización de reserva | No implementado — issue #21 |
+| QA-08 | Restricción de acceso por roles (HTTP 403) | Aprobado |
 
-Las pruebas se realizaron en el despliegue de Railway. Los resultados completos y las capturas se encuentran en docs/matriz-qa.md y docs/imagenes/. El defecto QA-04 está vinculado a la issue #21 y pendiente de corrección.
+**Resumen:** 5 casos aprobados, 1 fallido y 2 correspondientes a funcionalidades no implementadas.
+
+El principal defecto corresponde a QA-04: el sistema permitió registrar dos reservas en estado `PENDIENTE_PAGO` para la máquina M-01 el 01/12/2026, con horarios superpuestos de 00:02–01:02 y 00:07–01:07. Esta situación incumple la regla de negocio definida en CU-05 y se encuentra vinculada a la issue #21.
+
+Las funcionalidades de cancelación y finalización de reservas requieren implementación. La evidencia de todas las pruebas se encuentra en `docs/matriz-qa.md` y en las capturas de `docs/imagenes/`.
 
 ### 7.5. Resultado
 
@@ -513,7 +518,7 @@ Los principales resultados documentados fueron:
 | Mantenimiento | Se eliminaron 25 de 28 ramas durante el APF3. |
 | Refactorización | Se mejoraron componentes CSS, backend y navegación. |
 | Integración continua | Se ejecutaron verificaciones automatizadas mediante GitHub Actions. |
-| Pruebas | 48 pruebas automatizadas integradas en develop tras los PR #50 y #51; pruebas funcionales documentadas en la matriz QA. |
+| Pruebas | 51 pruebas automatizadas verificadas en GitHub Actions, además de 8 casos funcionales documentados en la matriz QA. |
 | Gestión | Se utilizó GitHub Projects como tablero Kanban. |
 | Documentación | Se elaboraron informes APF2, APF3 y el presente informe final. |
 
