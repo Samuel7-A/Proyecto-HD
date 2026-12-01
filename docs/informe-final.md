@@ -236,17 +236,13 @@ El proceso utilizado por el equipo consistió en:
 
 Este procedimiento permitió integrar cambios de manera controlada y conservar un historial de las contribuciones realizadas.
 
-### 4.3. Protección de ramas
+### 4.3. Protección de ramas y controles de integración
 
-El repositorio incorporó reglas de protección para `main` y `develop`.
+Durante la revisión del repositorio se verificó que `main` y `develop` no tenían reglas de protección de ramas configuradas que exigieran revisiones aprobatorias obligatorias. Tampoco se encontraron rulesets activos.
 
-Estas reglas requieren:
+Sin embargo, se identificó el check `build` como requisito de integración en `develop`, así como la eliminación automática de ramas después de fusionar los Pull Requests.
 
-- Al menos una revisión aprobatoria de un colaborador con permisos.
-- Ejecución exitosa del check `build`.
-- Integración de cambios mediante Pull Requests.
-
-También se habilitó la eliminación automática de ramas fusionadas para reducir la acumulación de referencias innecesarias.
+Se recomienda configurar formalmente la protección de `main` y `develop`, incluyendo revisiones aprobatorias obligatorias y verificaciones de CI, para fortalecer la seguridad y el control del trabajo colaborativo.
 
 ### 4.4. Aplicación en LanReserve
 
@@ -553,7 +549,7 @@ Las capturas incluidas en las secciones anteriores corresponden a evidencias his
 
 ### 8.4. Recomendaciones
 
-- Mantener las reglas de protección de `main` y `develop`.
+- Configurar reglas de protección para main y develop, incluyendo revisiones aprobatorias obligatorias y verificaciones de CI, manteniendo el check build existente en develop.
 - Continuar utilizando Pull Requests y revisiones de código.
 - Actualizar la documentación después de cada integración importante.
 - Registrar los resultados reales de las pruebas funcionales.
