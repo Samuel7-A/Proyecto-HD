@@ -212,3 +212,15 @@ En Windows, usar `.\mvnw.cmd test`.
 ## Despliegue final y alcance verificado
 
 Demo: https://lanreserve-production.up.railway.app. Consultar [la guia de despliegue y validacion](docs/despliegue-produccion.md). Las reglas de negocio y objetivos describen el alcance propuesto; no todas estan implementadas. La demo no debe utilizar datos reales.
+
+
+## Alcance de la entrega final
+
+- 51 pruebas automatizadas aprobadas.
+- CI implementado con GitHub Actions.
+- Despliegue publico manual en Railway verificado.
+- CD automatico pendiente de configuracion y validacion.
+- Issue #11: activacion por codigo planificada hasta
+  incorporar los controles de seguridad necesarios.
+- Issue #21: validacion de solapamientos pendiente.
+- La plataforma constituye una demostracion academica.
