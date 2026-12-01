@@ -32,3 +32,8 @@ Desktop.ini
 backups/
 *.sql.gz
 *.dump
+
+# Herramientas y datos locales
+.metals/
+.hermes/
+mysql_data/
