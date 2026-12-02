@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -56,4 +57,103 @@ class ReservaRepositoryTest {
         assertEquals(Canal.WEB, valor.getCanal());
         assertEquals(0, new BigDecimal("5.00").compareTo(valor.getCosto()));
     }
+    @Test
+    void detectaReservaPendienteQueSeSolapa() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.PENDIENTE_PAGO);
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(1, 7), LocalTime.of(0, 7));
+
+        assertTrue(existe);
+    }
+
+    @Test
+    void permiteIntervalosConsecutivos() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.PENDIENTE_PAGO);
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(2, 2), LocalTime.of(1, 2));
+
+        org.junit.jupiter.api.Assertions.assertFalse(existe);
+    }
+
+    @Test
+    void reservasPagadasTambienBloqueanElHorario() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.PAGADO);
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(1, 7), LocalTime.of(0, 7));
+
+        assertTrue(existe);
+    }
+
+    @Test
+    void unaReservaDeOtraMaquinaNoBloqueaElHorario() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.PENDIENTE_PAGO);
+        reserva.setMaquinaId(3L);
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(1, 7), LocalTime.of(0, 7));
+
+        org.junit.jupiter.api.Assertions.assertFalse(existe);
+    }
+
+    @Test
+    void unaReservaDeOtraFechaNoBloqueaElHorario() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.PENDIENTE_PAGO);
+        reserva.setFecha(LocalDate.of(2026, 10, 21));
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(1, 7), LocalTime.of(0, 7));
+
+        org.junit.jupiter.api.Assertions.assertFalse(existe);
+    }
+
+    @Test
+    void reservasCanceladasNoBloqueanElHorario() {
+        Reserva reserva = crearReserva(LocalTime.of(0, 2), LocalTime.of(1, 2), EstadoReserva.CANCELADA);
+        reservaRepository.saveAndFlush(reserva);
+
+        boolean existe = reservaRepository
+                .existsByMaquinaIdAndFechaAndEstadoInAndHoraInicioLessThanAndHoraFinGreaterThan(
+                        2L, LocalDate.of(2026, 10, 20),
+                        List.of(EstadoReserva.PENDIENTE_PAGO, EstadoReserva.PAGADO),
+                        LocalTime.of(1, 7), LocalTime.of(0, 7));
+
+        org.junit.jupiter.api.Assertions.assertFalse(existe);
+    }
+
+    private Reserva crearReserva(LocalTime inicio, LocalTime fin, EstadoReserva estado) {
+        Reserva reserva = new Reserva();
+        reserva.setUsuarioId(1L);
+        reserva.setMaquinaId(2L);
+        reserva.setFecha(LocalDate.of(2026, 10, 20));
+        reserva.setHoraInicio(inicio);
+        reserva.setHoraFin(fin);
+        reserva.setEstado(estado);
+        reserva.setCanal(Canal.WEB);
+        reserva.setCosto(new BigDecimal("5.00"));
+        return reserva;
+    }
+
 }

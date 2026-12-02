@@ -199,7 +199,8 @@
                                 </label>
                                 <div class="input-group lr-input-group">
                                     <span class="input-group-text"><i class="bi bi-clock-history"></i></span>
-                                    <input type="time" id="horaFin" name="horaFin" class="form-control" required>
+                                    <input type="time" id="horaFin" name="horaFin" class="form-control"
+                                           th:value="${horaFin}" required>
                                     <div class="invalid-feedback" id="horaFinFeedback">La hora de fin debe ser posterior a la hora de inicio.</div>
                                 </div>
                             </div>
