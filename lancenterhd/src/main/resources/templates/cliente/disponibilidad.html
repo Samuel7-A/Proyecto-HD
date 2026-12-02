@@ -72,33 +72,41 @@
                 </div>
 
                 <div class="col-lg-6">
-                    <!-- Formulario con campos exactos: fecha y horaInicio -->
+                    <!-- Consulta por fecha y rango horario -->
                     <form th:action="@{/cliente/disponibilidad}" method="get" class="row g-3">
-                        <div class="col-sm-6">
+                        <div class="col-sm-4">
                             <label for="fecha" class="form-label text-white-50 small mb-1 fw-semibold">
                                 <i class="bi bi-calendar3 me-1 text-info"></i> Fecha de Reserva
                             </label>
                             <div class="input-group lr-input-group">
-                                <input type="date" id="fecha" name="fecha" class="form-control" th:value="${fechaSeleccionada}" required>
+                                <input type="date" id="fecha" name="fecha" class="form-control"
+                                       th:value="${fechaSeleccionada}" required>
                             </div>
                         </div>
-
-                        <div class="col-sm-6">
+                        <div class="col-sm-4">
                             <label for="horaInicio" class="form-label text-white-50 small mb-1 fw-semibold">
-                                <i class="bi bi-clock me-1 text-info"></i> Bloque Horario
+                                <i class="bi bi-clock me-1 text-info"></i> Hora de Inicio
                             </label>
                             <div class="input-group lr-input-group">
-                                <input type="time" id="horaInicio" name="horaInicio" class="form-control" th:value="${horaInicioSeleccionada}" required>
+                                <input type="time" id="horaInicio" name="horaInicio" class="form-control"
+                                       th:value="${horaInicioSeleccionada}" required>
                             </div>
                         </div>
-
+                        <div class="col-sm-4">
+                            <label for="horaFin" class="form-label text-white-50 small mb-1 fw-semibold">
+                                <i class="bi bi-clock-history me-1 text-info"></i> Hora de Fin
+                            </label>
+                            <div class="input-group lr-input-group">
+                                <input type="time" id="horaFin" name="horaFin" class="form-control"
+                                       th:value="${horaFinSeleccionada}" required>
+                            </div>
+                        </div>
                         <div class="col-12 mt-3 d-flex flex-wrap gap-2">
                             <button type="submit" class="btn lr-btn-primary flex-grow-1 py-2">
                                 <i class="bi bi-search"></i> Consultar Disponibilidad
                             </button>
-                            <a th:if="${fechaSeleccionada != null or horaInicioSeleccionada != null}"
-                               th:href="@{/cliente/disponibilidad}"
-                               class="btn lr-btn-outline py-2">
+                            <a th:if="${fechaSeleccionada != null or horaInicioSeleccionada != null or horaFinSeleccionada != null}"
+                               th:href="@{/cliente/disponibilidad}" class="btn lr-btn-outline py-2">
                                 <i class="bi bi-x-lg"></i> Limpiar
                             </a>
                         </div>
@@ -195,13 +203,13 @@
 
                         <div>
                             <!-- Botón activo si está disponible -->
-                            <a th:if="${maquina.estado.name() == 'DISPONIBLE'}" 
-                               th:href="@{/cliente/reservar(maquinaId=${maquina.id}, fecha=${fechaSeleccionada}, horaInicio=${horaInicioSeleccionada})}" 
+                            <a th:if="${maquina.estado.name() != 'MANTENIMIENTO' and fechaSeleccionada != null and horaInicioSeleccionada != null and horaFinSeleccionada != null}"
+                               th:href="@{/cliente/reservar(maquinaId=${maquina.id}, fecha=${fechaSeleccionada}, horaInicio=${horaInicioSeleccionada}, horaFin=${horaFinSeleccionada})}"
                                class="lr-btn-reserve">
                                 <i class="bi bi-lightning-charge-fill"></i> Reservar
                             </a>
                             <!-- Botón inactivo si está ocupada o mantenimiento -->
-                            <button th:unless="${maquina.estado.name() == 'DISPONIBLE'}" 
+                            <button th:unless="${maquina.estado.name() != 'MANTENIMIENTO' and fechaSeleccionada != null and horaInicioSeleccionada != null and horaFinSeleccionada != null}"
                                     class="lr-btn-disabled" disabled>
                                 <i class="bi bi-lock-fill"></i> No disponible
                             </button>
@@ -255,12 +263,12 @@
                                 </span>
                             </td>
                             <td class="text-end">
-                                <a th:if="${maquina.estado.name() == 'DISPONIBLE'}" 
-                                   th:href="@{/cliente/reservar(maquinaId=${maquina.id}, fecha=${fechaSeleccionada}, horaInicio=${horaInicioSeleccionada})}" 
+                                <a th:if="${maquina.estado.name() != 'MANTENIMIENTO' and fechaSeleccionada != null and horaInicioSeleccionada != null and horaFinSeleccionada != null}"
+                                   th:href="@{/cliente/reservar(maquinaId=${maquina.id}, fecha=${fechaSeleccionada}, horaInicio=${horaInicioSeleccionada}, horaFin=${horaFinSeleccionada})}"
                                    class="lr-btn-reserve">
                                     <i class="bi bi-lightning-charge-fill"></i> Reservar
                                 </a>
-                                <button th:unless="${maquina.estado.name() == 'DISPONIBLE'}" 
+                                <button th:unless="${maquina.estado.name() != 'MANTENIMIENTO' and fechaSeleccionada != null and horaInicioSeleccionada != null and horaFinSeleccionada != null}"
                                         class="lr-btn-disabled" disabled>
                                     <i class="bi bi-lock-fill"></i> No disponible
                                 </button>
