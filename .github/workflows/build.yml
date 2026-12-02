@@ -38,3 +38,26 @@ jobs:
           name: lancenterhd-jar
           path: lancenterhd/target/*.jar
           if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: lanreserve-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Railway CLI
+        run: npm install --global @railway/cli
+      - name: Desplegar LanReserve
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          test -n "$RAILWAY_TOKEN" || { echo 'Falta RAILWAY_TOKEN'; exit 1; }
+          railway up ./lancenterhd --path-as-root --ci --project a2b4aa1a-94ca-4eda-a8b9-909930a5fb16 --environment a1535175-d6a4-4b0e-8c42-77f522906158 --service 6ebd6cba-94d3-4621-bf35-a64b1de02a6a -m "GitHub ${GITHUB_SHA}"

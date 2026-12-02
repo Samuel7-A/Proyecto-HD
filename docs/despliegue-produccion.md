@@ -19,10 +19,10 @@ Fuera de Docker, con MySQL local, ejecutar desde `lancenterhd`: `./mvnw spring-b
 
 ## CI/CD y release
 CI: `.github/workflows/build.yml` ejecuta Maven y publica el JAR. El Dockerfile omite las pruebas durante la construccion de imagen; las pruebas se ejecutan en CI y localmente.
-1. Revisar e integrar PR #49, #50 y #51 y cambios del equipo aprobados en develop.
+1. PR #49, #50, #51 y #55 integrados en develop; incorporar sus cambios a la release.
 2. Ejecutar `mvnw clean verify` en el codigo integrado.
 3. Preparar `release/v0.3.0` desde develop y abrir PR hacia main; integrar tras revision y CI satisfactorios.
-4. En Railway conectar LanReserve a `Samuel7-A/Proyecto-HD`, rama main, Root Directory `/lancenterhd`, Dockerfile y Wait for CI habilitado. Mantener variables y volumenes existentes. Confirmar un despliegue automatico originado en GitHub y su SHA.
+4. El job deploy de build.yml se ejecuta solo tras build exitoso en push a main. Usa Railway CLI, el secreto RAILWAY_TOKEN (token de proyecto limitado a production), el servicio LanReserve existente y lancenterhd como raiz. No habilitar un segundo autodeploy nativo para evitar duplicados. Verificar deployment SUCCESS y mensaje GitHub con el SHA en Railway; registrar evidencia en la release.
 5. Publicar tag/release v0.3.0 sobre el commit aprobado de main tras las pruebas. Un despliegue manual CLI no equivale a CD verificado.
 
 ## Evidencias del 30/11/2026
@@ -40,4 +40,12 @@ CI: `.github/workflows/build.yml` ejecuta Maven y publica el JAR. El Dockerfile 
 Con un cliente ficticio, registrar cuenta, iniciar sesion, consultar maquinas, crear una reserva valida y verla en historial. Cerrar sesion. Entrar como operador, comprobar reserva pendiente, validar pago y verificar estado PAGADO. Entrar como administrador y verificar indicadores. Confirmar que un cliente no accede a /admin/panel ni /operador/consola. Comprobar rechazo de POST sin CSRF. No usar datos personales reales.
 
 ## Limitaciones
-La version auditada permite registro y autenticacion, consulta y reserva web, historial, registro de cliente presencial, validacion de pago simulado y marcado de inasistencia, y panel de lectura. No se garantiza prevencion de reservas concurrentes ni validacion completa de fechas y horarios en el POST de reserva; cancelacion, finalizacion, reserva presencial completa, CRUD de maquinas/tarifas y activacion por codigo (#11) siguen pendientes. La issue #11 requiere acuerdo del equipo y rediseño seguro (expiracion, almacenamiento protegido y limite de intentos). No presentar esta demo como sistema comercial listo para datos reales.
+La version auditada permite registro y autenticacion, consulta y reserva web, historial, registro de cliente presencial, validacion de pago simulado y marcado de inasistencia, y panel de lectura. El PR #55 agrega validacion de solapamientos y bloqueo transaccional por maquina; sigue pendiente validar todos los casos en MySQL y completar las reglas de fechas y horarios; cancelacion, finalizacion, reserva presencial completa, CRUD de maquinas/tarifas y activacion por codigo (#11) siguen pendientes. La issue #11 requiere acuerdo del equipo y rediseño seguro (expiracion, almacenamiento protegido y limite de intentos). No presentar esta demo como sistema comercial listo para datos reales.
+
+
+## Actualizacion de cierre
+
+- PR #55 aprobado e integrado; CI de develop: 67 pruebas, 0 fallos, 0 errores, 0 omitidas.
+- CD configurado como job dependiente de build; el exito del build de Railway no sustituye comprobar el estado SUCCESS y el healthcheck del nuevo deployment.
+- La issue #11 sigue planificada por seguridad y alcance. La #21 no se considera completamente resuelta.
+- Consultar las notas de release para evidencia del despliegue y QA final.

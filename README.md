@@ -99,8 +99,8 @@ PENDIENTE_PAGO ──(operador valida pago)──▶ PAGADO ──(operador libe
 | Frontend | Thymeleaf (server-side, una sola app) |
 | Base de datos | MySQL 8 |
 | Contenedores | Docker + Docker Compose (configurado) |
-| CI/CD | GitHub Actions (CI activo; CD pendiente de verificar) |
-| Despliegue | Railway (demo publica manual verificada; CD pendiente) |
+| CI/CD | GitHub Actions (CI y job CD; evidencia en la release) |
+| Despliegue | Railway (demo publica; CD mediante GitHub Actions) |
 
 ---
 
@@ -205,7 +205,7 @@ En Windows, usar `.\mvnw.cmd test`.
 - [x] CI activo en cada push (GitHub Actions, build con pruebas)
 - [x] APF2 — tag `v0.2.0` publicado
 - [x] APF3 — refactorización, documentación y poda de ramas
-- [ ] CD automatizado (despliegue continuo)
+- [x] Pipeline CD configurado; evidencia de ejecucion en las notas de release.
 - [ ] CRUD de máquinas y tarifas
 
 
@@ -216,11 +216,11 @@ Demo: https://lanreserve-production.up.railway.app. Consultar [la guia de despli
 
 ## Alcance de la entrega final
 
-- 51 pruebas automatizadas aprobadas.
+- 67 pruebas automatizadas aprobadas en develop (PR #55 incluido).
 - CI implementado con GitHub Actions.
 - Despliegue publico manual en Railway verificado.
-- CD automatico pendiente de configuracion y validacion.
+- CD configurado mediante GitHub Actions: deploy solo en push a main y despues del CI. Evidencia de ejecucion en las notas de release.
 - Issue #11: activacion por codigo planificada hasta
   incorporar los controles de seguridad necesarios.
-- Issue #21: validacion de solapamientos pendiente.
+- Issue #21: correccion de solapamientos integrada en PR #55; la issue abarca otras funciones pendientes.
 - La plataforma constituye una demostracion academica.
